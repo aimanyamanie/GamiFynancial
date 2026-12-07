@@ -1,0 +1,33 @@
+kind = "web"
+previewPath = "/"
+title = "GamiFynancial"
+version = "1.0.0"
+id = "artifacts/gamifinancial"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18394
+
+[services.development]
+run = "pnpm --filter @workspace/gamifinancial run dev"
+
+[services.production]
+build = ["env", "VITE_TRIAL_SURVEY_URL=https://docs.google.com/forms/d/e/1FAIpQLSeMKTj6oYuCLyIQCAIAw0sZJ_AZEzI5FRhRQQkvkEzNCYsw3Q/viewform", "pnpm", "--filter", "@workspace/gamifinancial", "run", "build"]
+publicDir = "artifacts/gamifinancial/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18394"
+BASE_PATH = "/"
+
+VITE_TRIAL_SURVEY_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeMKTj6oYuCLyIQCAIAw0sZJ_AZEzI5FRhRQQkvkEzNCYsw3Q/viewform"

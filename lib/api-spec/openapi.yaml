@@ -1,0 +1,249 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: weekly-briefing
+    description: |
+      Task #43 — real-world flavor overlay for the Weekly Royal Briefing.
+      A Monday backend job AI-rewrites a whitelisted RSS item into a 3-age-band
+      medieval-framing headline and writes a pending row. A reviewer approves
+      or rejects via token-gated admin endpoints. Only approved rows are exposed
+      to the game client; the client falls back to its deterministic synthetic
+      headline on any failure.
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /weekly-briefing/current:
+    get:
+      operationId: getCurrentWeeklyBriefing
+      tags: [weekly-briefing]
+      summary: Get the approved real-world headline override for an ISO week
+      description: |
+        Returns the AI-rewritten 3-age-band headline for the requested ISO
+        week, but ONLY if a reviewer has approved it. Returns 404 for any
+        other state (no row, still pending, rejected) so the game client
+        falls back to its synthetic headline. Public — no auth.
+      parameters:
+        - in: query
+          name: isoWeek
+          required: true
+          description: ISO-8601 week key, e.g. `2026-W22`.
+          schema:
+            type: string
+            pattern: "^\\d{4}-W\\d{2}$"
+            minLength: 8
+            maxLength: 8
+      responses:
+        "200":
+          description: Approved override available
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeeklyBriefingPublic"
+        "400":
+          description: Malformed isoWeek parameter
+        "404":
+          description: No approved row for this week
+  /weekly-briefing/admin/pending:
+    get:
+      operationId: listPendingWeeklyBriefings
+      tags: [weekly-briefing]
+      summary: List the most-recent pending rows
+      description: |
+        Token-gated. Returns the 20 most-recent pending rows for the
+        reviewer screen. Auth header: `Authorization: Bearer <WEEKLY_BRIEFING_ADMIN_TOKEN>`.
+      security:
+        - adminToken: []
+      responses:
+        "200":
+          description: Pending rows
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [rows]
+                properties:
+                  rows:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/WeeklyBriefingAdmin"
+        "401":
+          description: Missing or invalid admin token
+  /weekly-briefing/admin/{isoWeek}/approve:
+    post:
+      operationId: approveWeeklyBriefing
+      tags: [weekly-briefing]
+      summary: Approve a pending briefing row
+      description: |
+        Token-gated. Flips `status` to `approved` and stamps `reviewedAt`.
+        After approval the row is exposed to the game client at
+        `GET /weekly-briefing/current`. Only `pending` rows are accepted.
+      security:
+        - adminToken: []
+      parameters:
+        - in: path
+          name: isoWeek
+          required: true
+          schema:
+            type: string
+            pattern: "^\\d{4}-W\\d{2}$"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReviewerNoteBody"
+      responses:
+        "200":
+          description: Approved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeeklyBriefingAdmin"
+        "401":
+          description: Missing or invalid admin token
+        "404":
+          description: No row for this week
+        "409":
+          description: Row already approved or rejected
+  /weekly-briefing/admin/{isoWeek}/reject:
+    post:
+      operationId: rejectWeeklyBriefing
+      tags: [weekly-briefing]
+      summary: Reject a pending briefing row
+      description: |
+        Token-gated. Flips `status` to `rejected`. The row stays in the
+        database for audit but is never served to the game client.
+      security:
+        - adminToken: []
+      parameters:
+        - in: path
+          name: isoWeek
+          required: true
+          schema:
+            type: string
+            pattern: "^\\d{4}-W\\d{2}$"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReviewerNoteBody"
+      responses:
+        "200":
+          description: Rejected
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeeklyBriefingAdmin"
+        "401":
+          description: Missing or invalid admin token
+        "404":
+          description: No row for this week
+        "409":
+          description: Row already approved or rejected
+components:
+  securitySchemes:
+    adminToken:
+      type: http
+      scheme: bearer
+      description: Static bearer matching `WEEKLY_BRIEFING_ADMIN_TOKEN` env var.
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ReviewerNoteBody:
+      type: object
+      description: Optional audit-trail note from the reviewer.
+      properties:
+        note:
+          type: string
+          maxLength: 500
+    HeadlinePerBand:
+      type: object
+      description: AI-rewritten medieval-framing headline per age band.
+      required: ["10-13", "14-17", "18-20"]
+      properties:
+        "10-13": { type: string, minLength: 1, maxLength: 160 }
+        "14-17": { type: string, minLength: 1, maxLength: 160 }
+        "18-20": { type: string, minLength: 1, maxLength: 160 }
+    WeeklyBriefingPublic:
+      type: object
+      description: |
+        Payload served to the game client. Intentionally minimal — only the
+        headline copy + source attribution. The synthetic theme, condition,
+        amplifier, and perk-boost remain owned by the client.
+      required: [isoWeek, themeId, headlinePerBand, sourceDomain]
+      properties:
+        isoWeek: { type: string }
+        themeId: { type: string }
+        headlinePerBand:
+          $ref: "#/components/schemas/HeadlinePerBand"
+        sourceDomain:
+          type: string
+          description: Hostname of the source feed, e.g. "federalreserve.gov".
+    WeeklyBriefingAdmin:
+      type: object
+      description: Full admin-facing row for the reviewer screen.
+      required:
+        - isoWeek
+        - themeId
+        - conditionId
+        - status
+        - headlinePerBand
+        - sourceUrl
+        - sourceDomain
+        - sourceTitle
+        - lintWarnings
+        - createdAt
+      properties:
+        isoWeek: { type: string }
+        themeId: { type: string }
+        conditionId: { type: string }
+        status:
+          type: string
+          enum: [pending, approved, rejected]
+        headlinePerBand:
+          $ref: "#/components/schemas/HeadlinePerBand"
+        sourceUrl: { type: string }
+        sourceDomain: { type: string }
+        sourceTitle: { type: string }
+        rawAiResponse:
+          type: string
+          nullable: true
+        lintWarnings:
+          type: array
+          items: { type: string }
+        createdAt:
+          type: string
+          format: date-time
+        reviewedAt:
+          type: string
+          format: date-time
+          nullable: true
+        reviewerNote:
+          type: string
+          nullable: true

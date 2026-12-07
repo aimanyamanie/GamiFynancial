@@ -1,0 +1,377 @@
+.trial {
+  min-height: 100vh;
+  background: #f2f5fa;
+  color: #17243a;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 32px 20px;
+}
+.trial-wrap {
+  max-width: 900px;
+  margin: auto;
+}
+.trial header {
+  margin-bottom: 28px;
+}
+.trial h1 {
+  font-size: 38px;
+  line-height: 1.2;
+  font-weight: 750;
+  margin: 8px 0;
+}
+.trial h2 {
+  font-size: 23px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+.trial h3 {
+  font-weight: 700;
+  margin: 16px 0 6px;
+}
+.trial p {
+  margin: 10px 0 18px;
+}
+.trial-kicker {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #4b5870;
+}
+.trial section {
+  background: white;
+  border: 1px solid #d7dfeb;
+  border-radius: 16px;
+  padding: 26px;
+  margin: 18px 0;
+}
+.trial button,
+.trial a {
+  display: inline-block;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: #153e75;
+  color: white;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: 650;
+  text-decoration: none;
+}
+.trial button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.trial button:focus-visible,
+.trial a:focus-visible,
+.trial input:focus-visible {
+  outline: 3px solid #bd6b08;
+  outline-offset: 3px;
+}
+.trial label {
+  display: block;
+  font-weight: 600;
+}
+.trial input {
+  display: block;
+  width: 100%;
+  max-width: 430px;
+  border: 1px solid #7b8ba4;
+  border-radius: 8px;
+  background: white;
+  padding: 10px 12px;
+  margin: 8px 0 18px;
+  color: #17243a;
+}
+.trial-session {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.trial-balances {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.trial-balances > div {
+  background: #edf3fa;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.trial-balances strong {
+  display: block;
+  font-size: 28px;
+}
+.trial-small {
+  font-size: 13px;
+  color: #52617a;
+}
+.trial ul {
+  list-style: disc;
+  padding-left: 24px;
+}
+.trial-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 24px;
+}
+.trial-options button {
+  text-align: left;
+  min-height: 110px;
+}
+.trial-options strong {
+  display: block;
+  font-size: 18px;
+}
+.trial-options span {
+  display: block;
+  font-weight: 400;
+  font-size: 14px;
+  margin-top: 8px;
+}
+.trial-stats {
+  display: flex;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+}
+.trial .trial-stop {
+  background: transparent;
+  border: 1px solid #6e7e97;
+  color: #17243a;
+}
+.trial .trial-error {
+  border-color: #ad4929;
+  background: #fff5ed;
+}
+.trial footer {
+  font-size: 12px;
+  color: #52617a;
+  padding: 24px 0;
+}
+@media (max-width: 650px) {
+  .trial-balances {
+    grid-template-columns: 1fr 1fr;
+  }
+  .trial-options {
+    grid-template-columns: 1fr;
+  }
+  .trial section {
+    padding: 20px;
+  }
+}
+
+/* Rehearsal feedback (Nov 6): clearer identity label, balance changes and outcome */
+.trial-id {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.trial-badge {
+  background: #17243a;
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 18px;
+}
+.trial-badge strong {
+  font-size: 22px;
+}
+.trial-delta {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.trial-delta.up {
+  color: #1b7a3d;
+}
+.trial-delta.down {
+  color: #b42318;
+}
+.trial-benchmark {
+  list-style: none;
+  padding-left: 0;
+}
+.trial .trial-benchmark li {
+  font-size: 18px;
+  margin: 6px 0;
+}
+.trial-benchmark li.ok {
+  color: #1b7a3d;
+}
+.trial-benchmark li.warn {
+  color: #b42318;
+}
+.trial-playtime,
+.trial-answer-key {
+  font-size: 18px;
+}
+
+/* Light Money Kingdom style (Nov 7), identical for versions A and B:
+   Jimmy's purple kingdom look, castle header and Magnus as narrator.
+   Presentation only; story wording is unchanged. */
+.trial {
+  background: linear-gradient(160deg, #6d28d9 0%, #4c1d95 45%, #2e1065 100%);
+  color: #fff;
+}
+.trial-hero {
+  text-align: center;
+}
+.trial-castle {
+  font-size: 56px;
+  line-height: 1;
+}
+.trial .trial-kicker {
+  color: #fde68a;
+  font-weight: 700;
+}
+.trial h1 {
+  color: #fff;
+}
+.trial section {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+.trial .trial-small,
+.trial footer {
+  color: #ddd6fe;
+}
+.trial button,
+.trial a {
+  background: #facc15;
+  color: #3b0764;
+  font-weight: 750;
+}
+.trial button:focus-visible,
+.trial a:focus-visible,
+.trial input:focus-visible {
+  outline-color: #fde68a;
+}
+.trial-options button {
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+.trial-options button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #facc15;
+}
+.trial-options span {
+  color: #ede9fe;
+}
+.trial .trial-stop {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: #fff;
+}
+.trial .trial-error {
+  background: #fff5ed;
+  color: #17243a;
+  border-color: #ad4929;
+}
+.trial-balances > div {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.trial-kingdom {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.trial-kingdom > div {
+  padding: 10px 12px;
+}
+.trial-kingdom strong {
+  font-size: 22px;
+}
+.trial-delta.up {
+  color: #4ade80;
+}
+.trial-delta.down {
+  color: #fda4af;
+}
+.trial-delta.neutral {
+  color: #fde68a;
+}
+.trial-benchmark li.ok {
+  color: #4ade80;
+}
+.trial-benchmark li.warn {
+  color: #fda4af;
+}
+.trial-badge {
+  background: #facc15;
+  color: #3b0764;
+}
+.trial-card {
+  border-color: rgba(250, 204, 21, 0.6) !important;
+}
+.trial-icon {
+  font-size: 44px;
+  line-height: 1;
+  margin: 6px 0 8px;
+}
+.trial-advisor {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(46, 16, 101, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 4px 14px 4px 6px;
+  margin-bottom: 10px;
+}
+.trial-advisor-face {
+  font-size: 26px;
+}
+.trial-advisor-name {
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fde68a;
+}
+.trial-advisor-intro {
+  display: flex;
+  border-radius: 16px;
+  padding: 12px 16px;
+}
+.trial-advisor-text {
+  display: block;
+  font-size: 16px;
+  color: #fff;
+}
+.trial .trial-legend {
+  font-size: 14px;
+  color: #ede9fe;
+  margin: 12px 0 4px;
+  padding-left: 20px;
+}
+.trial .trial-legend li {
+  margin: 2px 0;
+}
+.trial-delta.arrived {
+  color: #fde68a;
+  font-weight: 600;
+}
+.trial-after {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 650;
+  color: #fde68a !important;
+}
+.trial .trial-endbanner {
+  border-color: #facc15;
+  background: rgba(250, 204, 21, 0.14);
+}
+
+.trial .trial-consent { border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 10px; padding: 10px 14px 6px; margin: 14px 0 18px; }
+.trial .trial-consent legend { font-weight: 700; padding: 0 6px; }
+.trial .trial-consent label { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; line-height: 1.45; font-weight: 500; cursor: pointer; }
+.trial .trial-consent input[type="checkbox"] { display: inline-block; flex: 0 0 auto; width: 18px; height: 18px; margin: 3px 0 0; padding: 0; }
+.trial .trial-consent a { display: inline; padding: 0; border: 0; border-radius: 0; background: none; color: #fde68a; font-weight: 700; text-decoration: underline; }

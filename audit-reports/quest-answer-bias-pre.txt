@@ -1,0 +1,140 @@
+
+> @workspace/gamifinancial@0.0.0 audit:quest-bias /home/runner/workspace/artifacts/gamifinancial
+> tsx scripts/auditQuestBias.ts
+
+=== Quest Answer Position Bias Audit ===
+
+Total variants analyzed: 189
+Correct-answer position distribution:
+
+  Pos A (first):  31  (16.4%)  ████████████████
+  Pos B       : 147  (77.8%)  ██████████████████████████████████████████████████████████████████████████
+  Pos C       :  11  ( 5.8%)  ██████
+
+--- Concepts where correct answer is always at the same position ---
+  ⚠️  qc-portfolio-rebalance  [always-first]  10-13:0 14-17:0 18-20:0
+  ⚠️  qc-asset-allocation  [always-first]  10-13:0 14-17:0 18-20:0
+  ⚠️  qc-compounding-curve  [always-first]  10-13:0 14-17:0 18-20:0
+  ℹ️  qc-leg-bv-1  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-bv-5  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-bv-7  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-bv-9  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-bv-10  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-bb-1  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-bb-3  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-bb-4  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-bb-5  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-ii-2  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-ii-3  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-ii-5  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-ii-6  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-ii-9  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-ii-10  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-ii-11  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-ii-12  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-bf-1  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-bf-2  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-bf-3  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-bf-4  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-bf-5  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-bf-6  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-bf-7  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-bf-8  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-bf-9  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-fm-1  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-fm-2  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-fm-3  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-fm-5  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-fm-7  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-fm-8  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-fm-9  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-fm-10  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-fm-11  [always-mid]  10-13:1 14-17:1 18-20:1
+  ℹ️  qc-leg-fm-12  [always-mid]  10-13:1 14-17:1 18-20:1
+
+--- Length-bias check (correct answer longer than all wrong answers) ---
+  ⚠️  qc-windfall [18-20]  correct=87ch  maxWrong=61ch
+  ⚠️  qc-needs-wants [14-17]  correct=64ch  maxWrong=42ch
+  ⚠️  qc-needs-wants [18-20]  correct=81ch  maxWrong=44ch
+  ⚠️  qc-emergency-fund [18-20]  correct=80ch  maxWrong=48ch
+  ⚠️  qc-debt-choice [18-20]  correct=71ch  maxWrong=50ch
+  ⚠️  qc-save-vs-invest [14-17]  correct=77ch  maxWrong=39ch
+  ⚠️  qc-save-vs-invest [18-20]  correct=85ch  maxWrong=50ch
+  ⚠️  qc-diversification [10-13]  correct=68ch  maxWrong=46ch
+  ⚠️  qc-diversification [18-20]  correct=105ch  maxWrong=57ch
+  ⚠️  qc-inflation [14-17]  correct=66ch  maxWrong=38ch
+  ⚠️  qc-inflation [18-20]  correct=67ch  maxWrong=42ch
+  ⚠️  qc-risk-return [18-20]  correct=103ch  maxWrong=39ch
+  ⚠️  qc-credit-card [10-13]  correct=38ch  maxWrong=9ch
+  ⚠️  qc-pricing-power [14-17]  correct=63ch  maxWrong=39ch
+  ⚠️  qc-cash-vs-profit [14-17]  correct=90ch  maxWrong=42ch
+  ⚠️  qc-cash-vs-profit [18-20]  correct=84ch  maxWrong=56ch
+  ⚠️  qc-portfolio-rebalance [10-13]  correct=77ch  maxWrong=44ch
+  ⚠️  qc-asset-allocation [18-20]  correct=115ch  maxWrong=73ch
+  ⚠️  qc-compounding-curve [10-13]  correct=60ch  maxWrong=33ch
+  ⚠️  qc-compounding-curve [14-17]  correct=78ch  maxWrong=49ch
+  ⚠️  qc-leg-bv-3 [18-20]  correct=56ch  maxWrong=32ch
+  ⚠️  qc-leg-bv-7 [18-20]  correct=49ch  maxWrong=25ch
+  ⚠️  qc-leg-bv-8 [18-20]  correct=51ch  maxWrong=28ch
+  ⚠️  qc-leg-bv-9 [18-20]  correct=59ch  maxWrong=37ch
+  ⚠️  qc-leg-bv-10 [14-17]  correct=55ch  maxWrong=34ch
+  ⚠️  qc-leg-bv-10 [18-20]  correct=71ch  maxWrong=38ch
+  ⚠️  qc-leg-bb-1 [10-13]  correct=48ch  maxWrong=22ch
+  ⚠️  qc-leg-bb-1 [14-17]  correct=48ch  maxWrong=22ch
+  ⚠️  qc-leg-bb-1 [18-20]  correct=57ch  maxWrong=33ch
+  ⚠️  qc-leg-bb-3 [18-20]  correct=77ch  maxWrong=50ch
+  ⚠️  qc-leg-bb-4 [18-20]  correct=65ch  maxWrong=38ch
+  ⚠️  qc-leg-bb-5 [14-17]  correct=51ch  maxWrong=24ch
+  ⚠️  qc-leg-bb-5 [18-20]  correct=69ch  maxWrong=38ch
+  ⚠️  qc-leg-ii-1 [18-20]  correct=69ch  maxWrong=36ch
+  ⚠️  qc-leg-ii-2 [14-17]  correct=40ch  maxWrong=17ch
+  ⚠️  qc-leg-ii-3 [18-20]  correct=64ch  maxWrong=34ch
+  ⚠️  qc-leg-ii-4 [14-17]  correct=56ch  maxWrong=21ch
+  ⚠️  qc-leg-ii-4 [18-20]  correct=52ch  maxWrong=23ch
+  ⚠️  qc-leg-ii-5 [10-13]  correct=46ch  maxWrong=23ch
+  ⚠️  qc-leg-ii-5 [14-17]  correct=47ch  maxWrong=23ch
+  ⚠️  qc-leg-ii-5 [18-20]  correct=62ch  maxWrong=34ch
+  ⚠️  qc-leg-ii-6 [18-20]  correct=75ch  maxWrong=39ch
+  ⚠️  qc-leg-ii-7 [14-17]  correct=48ch  maxWrong=22ch
+  ⚠️  qc-leg-ii-9 [18-20]  correct=58ch  maxWrong=29ch
+  ⚠️  qc-leg-ii-10 [10-13]  correct=41ch  maxWrong=17ch
+  ⚠️  qc-leg-ii-10 [14-17]  correct=62ch  maxWrong=24ch
+  ⚠️  qc-leg-ii-10 [18-20]  correct=55ch  maxWrong=30ch
+  ⚠️  qc-leg-ii-11 [10-13]  correct=54ch  maxWrong=25ch
+  ⚠️  qc-leg-ii-11 [14-17]  correct=74ch  maxWrong=31ch
+  ⚠️  qc-leg-ii-11 [18-20]  correct=73ch  maxWrong=32ch
+  ⚠️  qc-leg-ii-12 [14-17]  correct=47ch  maxWrong=19ch
+  ⚠️  qc-leg-ii-12 [18-20]  correct=59ch  maxWrong=35ch
+  ⚠️  qc-leg-bf-1 [18-20]  correct=42ch  maxWrong=9ch
+  ⚠️  qc-leg-bf-2 [18-20]  correct=73ch  maxWrong=28ch
+  ⚠️  qc-leg-bf-3 [14-17]  correct=48ch  maxWrong=26ch
+  ⚠️  qc-leg-bf-3 [18-20]  correct=81ch  maxWrong=43ch
+  ⚠️  qc-leg-bf-4 [10-13]  correct=44ch  maxWrong=13ch
+  ⚠️  qc-leg-bf-4 [14-17]  correct=71ch  maxWrong=18ch
+  ⚠️  qc-leg-bf-4 [18-20]  correct=88ch  maxWrong=16ch
+  ⚠️  qc-leg-bf-5 [10-13]  correct=47ch  maxWrong=23ch
+  ⚠️  qc-leg-bf-5 [14-17]  correct=48ch  maxWrong=21ch
+  ⚠️  qc-leg-bf-5 [18-20]  correct=65ch  maxWrong=34ch
+  ⚠️  qc-leg-bf-6 [14-17]  correct=46ch  maxWrong=21ch
+  ⚠️  qc-leg-bf-7 [14-17]  correct=51ch  maxWrong=30ch
+  ⚠️  qc-leg-bf-7 [18-20]  correct=65ch  maxWrong=32ch
+  ⚠️  qc-leg-bf-8 [18-20]  correct=52ch  maxWrong=23ch
+  ⚠️  qc-leg-fm-1 [14-17]  correct=49ch  maxWrong=23ch
+  ⚠️  qc-leg-fm-2 [14-17]  correct=73ch  maxWrong=16ch
+  ⚠️  qc-leg-fm-2 [18-20]  correct=59ch  maxWrong=38ch
+  ⚠️  qc-leg-fm-3 [14-17]  correct=63ch  maxWrong=28ch
+  ⚠️  qc-leg-fm-3 [18-20]  correct=50ch  maxWrong=20ch
+  ⚠️  qc-leg-fm-5 [14-17]  correct=67ch  maxWrong=25ch
+  ⚠️  qc-leg-fm-5 [18-20]  correct=89ch  maxWrong=31ch
+  ⚠️  qc-leg-fm-6 [14-17]  correct=43ch  maxWrong=15ch
+  ⚠️  qc-leg-fm-7 [14-17]  correct=62ch  maxWrong=27ch
+  ⚠️  qc-leg-fm-7 [18-20]  correct=36ch  maxWrong=12ch
+  ⚠️  qc-leg-fm-9 [10-13]  correct=43ch  maxWrong=15ch
+  ⚠️  qc-leg-fm-9 [14-17]  correct=59ch  maxWrong=22ch
+  ⚠️  qc-leg-fm-9 [18-20]  correct=32ch  maxWrong=4ch
+  ⚠️  qc-leg-fm-10 [10-13]  correct=47ch  maxWrong=23ch
+  ⚠️  qc-leg-fm-10 [14-17]  correct=64ch  maxWrong=19ch
+  ⚠️  qc-leg-fm-10 [18-20]  correct=71ch  maxWrong=35ch
+  ⚠️  qc-leg-fm-12 [18-20]  correct=63ch  maxWrong=28ch
+
+=== Done ===
