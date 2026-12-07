@@ -1,5 +1,4 @@
 import type { SwipeEvent, LifeStage } from "../types/interactions";
-import { PLAIN_1820 } from "./swipePlain1820";
 
 /**
  * Phase 1 — the swipe deck IS the main story loop.
@@ -1075,26 +1074,13 @@ const ARC_INFLATION: SwipeEvent[] = [
 
 // ─── Public pool ────────────────────────────────────────────────────────────
 
-// Revision 19: ages 18–20 read the plain-language version of every card (PLAIN_1820).
-function withPlain1820(e: SwipeEvent): SwipeEvent {
-  const plain = PLAIN_1820[e.id];
-  if (!plain) return e;
-  return {
-    ...e,
-    ageBandOverrides: {
-      ...e.ageBandOverrides,
-      "18-20": { ...e.ageBandOverrides?.["18-20"], ...plain },
-    },
-  };
-}
-
 export const SWIPE_EVENTS: SwipeEvent[] = [
   ...STANDALONE_EVENTS,
   ...ARC_FIRST_JOB,
   ...ARC_PHONE,
   ...ARC_HUSTLE_LAUNCH,
   ...ARC_INFLATION,
-].map(withPlain1820);
+];
 
 export const ARC_IDS = ["first-job", "phone-plan", "hustle-launch", "inflation-wave"] as const;
 export type ArcId = (typeof ARC_IDS)[number];
